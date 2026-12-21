@@ -10,7 +10,7 @@ if (!Array.isArray(j.rules) || j.rules.length > 800) bad.push('rules는 800개�
   if (typeof r.a !== 'string' || !r.a.trim() || r.a.length > 40) bad.push(at + ': a는 1~40자');
   if (typeof r.b !== 'string' || r.b.length > 60) bad.push(at + ': b는 60자까지');
   if (r.need != null && !['item', 'task', 'event', 'note'].includes(r.need)) bad.push(at + ': need가 이상해요');
-  if (BAD.test(r.b || '') && !BAD.test(r.a || '')) bad.push(at + ': b에 전화·문자 같은 말이 생겨요');
+  if (BAD.test(r.b || '')) bad.push(at + ': b에 전화·문자 같은 말은 넣지 않아요');
   if (/\d{2,4}-\d{3,4}-\d{4}/.test(r.a + r.b)) bad.push(at + ': 전화번호처럼 보여요');
   const k = r.t + '|' + r.a; if (seen.has(k)) bad.push(at + ': 같은 규칙이 또 있어요'); seen.add(k);
 });
